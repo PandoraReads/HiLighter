@@ -14,7 +14,7 @@ import { db } from '../db';
 import type { HighlightNote } from '../models';
 import { resolveHex } from '../colors';
 import { compareEpubCfi } from '../epub/cfi-order';
-import { jumpToSource } from '../studio/actions';
+import { jumpToSource, removeHighlightFromVault } from '../studio/actions';
 import { renderMarkdownPreview, DetachedComponent } from '../studio/markdown';
 import { QuoteCardModal } from '../studio/quote-card-modal';
 import { relativeTime, openShelfFile, type GridHost } from './book-card';
@@ -25,6 +25,7 @@ import { matchesBookTitle } from './title-match';
 import { exportNotebookAsMarkdown, exportNotebookEntryAsMarkdown } from './notebook-export';
 import { setCssProps } from '../utils/css-props';
 import { TextInputModal } from '../ui/input-modal';
+import { ConfirmModal } from '../ui/confirm-modal';
 
 // ── Cover patterns ────────────────────────────────────────
 
@@ -666,9 +667,21 @@ function buildReaderEntry(
 	if (time) bits.push(time);
 	meta.setText(bits.join(' · '));
 
-	// Top-right action pair: save as Markdown / download quote-card
-	// image — chromeless icons, no button chrome.
+	// Top-right action trio: delete (hover-revealed) / save as Markdown /
+	// download quote-card image — chromeless icons, no button chrome.
 	const actions = head.createDiv('hl-notebook-entry-actions');
+	const deleteLabel = t('bookshelf.notebook.delete');
+	const deleteBtn = actions.createSpan({
+		cls: 'hl-notebook-act hl-notebook-act-delete',
+		attr: { role: 'button', 'aria-label': deleteLabel, title: deleteLabel, tabindex: '0' },
+	});
+	setIcon(deleteBtn, 'trash-2');
+	deleteBtn.onclick = (event) => {
+		event.stopPropagation();
+		new ConfirmModal(host.app, t('bookshelf.notebook.deleteConfirm'), () => {
+			void deleteNotebookEntry(host, note, ctx);
+		}, { confirmText: t('btn.delete'), warning: true }).open();
+	};
 	const saveLabel = t('bookshelf.notebook.exportSingle');
 	const saveBtn = actions.createSpan({
 		cls: 'hl-notebook-act',
@@ -742,6 +755,26 @@ function buildReaderEntry(
 			jumpToSourceOf();
 		}
 	};
+}
+
+/**
+ * Deletes one highlight note after explicit confirmation: the DB
+ * record goes first, then the <mark> is stripped from the markdown
+ * source (best-effort — pdf/epub anchors live in the DB only).
+ */
+async function deleteNotebookEntry(
+	host: GridHost,
+	note: HighlightNote,
+	ctx: NotebookPageCtx,
+): Promise<void> {
+	try {
+		await db.deleteHighlightNote(note.id);
+		await removeHighlightFromVault(host.app, note);
+		ctx.onNotesChanged();
+	} catch (err) {
+		console.error('[HiLighter] notebook entry delete failed:', note.id, err);
+		new Notice(t('bookshelf.notebook.deleteFailed'));
+	}
 }
 
 /** Renders the note markdown into its block. */

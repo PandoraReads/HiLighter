@@ -10264,31 +10264,71 @@ button.hl-shelf-menuselect:focus-visible,
 .is-phone .hl-tool-batch svg { width: 13px !important; height: 13px !important; }
 
 
-/* ── Phone highlight menu: one compact spec for every source (markdown /
-      pdf / epub) — slimmer vertical rhythm than the old mobile pill.
-      PDF carries one extra capture button; everything else identical. */
+/* ── Phone highlight menu: edge-attached vertical bar. The OS
+      selection callout (copy/lookup/share) hovers directly above the
+      selected text and covers any pill anchored there, so the mobile
+      menu pins to the right screen edge instead (JS sets right/top;
+      desktop keeps the horizontal pill). One spec for every source
+      (markdown / pdf / epub); PDF carries one extra capture button. */
 .is-phone .hl-highlight-menu,
 .is-tablet .hl-highlight-menu,
 .hl-mobile-menu {
-    padding: 5px 12px !important;
-    gap: 10px !important;
+    flex-direction: column;
+    padding: 10px 6px !important;
+    gap: 12px !important;
     min-height: 0;
+    border-radius: 22px;
+    animation: hl-pop-in-side 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 .is-phone .hl-h-menu-colors,
 .is-tablet .hl-h-menu-colors,
-.hl-mobile-menu .hl-h-menu-colors { gap: 10px !important; }
+.hl-mobile-menu .hl-h-menu-colors {
+    flex-direction: column;
+    gap: 12px !important;
+}
+/* Actions stack under the dots: one separator after the dot column,
+   none between the icons themselves. */
+.is-phone .hl-h-note-action,
+.is-tablet .hl-h-note-action,
+.hl-mobile-menu .hl-h-note-action {
+    width: 24px !important;
+    height: 24px !important;
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 0;
+    border-top: 1px solid var(--hl-glass-border);
+    padding-top: 10px;
+}
+.is-phone .hl-h-note-action ~ .hl-h-note-action,
+.is-tablet .hl-h-note-action ~ .hl-h-note-action,
+.hl-mobile-menu .hl-h-note-action ~ .hl-h-note-action {
+    border-top: 0;
+    padding-top: 0;
+}
+.is-phone .hl-h-ai-action,
+.is-tablet .hl-h-ai-action,
+.hl-mobile-menu .hl-h-ai-action { margin-left: 0; }
 .is-phone .hl-h-color-dot,
 .is-tablet .hl-h-color-dot,
 .hl-mobile-menu .hl-h-color-dot { width: 20px !important; height: 20px !important; }
-.is-phone .hl-h-note-action,
-.is-tablet .hl-h-note-action,
-.hl-mobile-menu .hl-h-note-action { width: 24px !important; height: 24px !important; }
 .is-phone .hl-h-menu-item svg,
 .is-tablet .hl-h-menu-item svg,
 .hl-mobile-menu .hl-h-menu-item svg { width: 18px !important; height: 18px !important; }
 .is-phone .hl-h-note-action svg,
 .is-tablet .hl-h-note-action svg,
 .hl-mobile-menu .hl-h-note-action svg { width: 15px !important; height: 15px !important; }
+
+@keyframes hl-pop-in-side {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateX(0);
+    }
+}
 
 /* ============================================================
    笔记本 (Notebooks) — pattern covers + notebook reader
@@ -10619,6 +10659,29 @@ button.hl-shelf-menuselect:focus-visible,
 .hl-notebook-act:focus-visible {
     color: var(--hl-accent);
     opacity: 1;
+}
+
+/* Delete action: hidden until the entry is hovered (same chromeless
+   icon, error-tinted on its own hover). Touch has no hover — always
+   visible there. */
+.hl-notebook-act-delete {
+    opacity: 0;
+}
+
+.hl-notebook-entry:hover .hl-notebook-act-delete,
+.hl-notebook-act-delete:focus-visible {
+    opacity: .75;
+}
+
+.hl-notebook-entry:hover .hl-notebook-act-delete:hover,
+.hl-notebook-act-delete:focus-visible {
+    color: var(--text-error);
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .hl-notebook-act-delete { opacity: .75; }
+    .hl-notebook-act-delete:hover { color: var(--text-error); }
 }
 
 .hl-notebook-entry-text {

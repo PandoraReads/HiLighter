@@ -6,7 +6,7 @@ import { Modal, Notice, setIcon, MarkdownView, App, TFolder, normalizePath, Mark
 import { db } from '../db';
 import type { HighlightNote } from '../models';
 import { t } from '../i18n';
-import { generateXhsImage } from './xhs';
+import { QuoteCardModal } from './quote-card-modal';
 import { removeHighlightFromVault } from './actions';
 import { attachImageHandlers } from '../image-paste';
 import { ConfirmModal } from '../ui/confirm-modal';
@@ -296,8 +296,10 @@ export class HighlightDetailModal extends Modal {
         const xhsBtn = actions.createEl('button', { cls: 'hl-studio-mini-btn', attr: { 'aria-label': t('modal.detail.aria.xhs') } });
         setIcon(xhsBtn, 'image');
         xhsBtn.onclick = () => {
-            generateXhsImage(this.note);
-            new Notice(t('modal.detail.xhsGenerated'));
+            // Same editor as the notebook's quote cards: live preview +
+            // full style panel, downloads the configured PNG.
+            const sourceTitle = this.note.sourcePath.split('/').pop()?.replace(/\.[^.]+$/, '') ?? '';
+            new QuoteCardModal(this.app, this.note, sourceTitle).open();
         };
         if (this.note.kind === 'idea' || this.createMode) xhsBtn.hide();
 

@@ -460,6 +460,9 @@ const zh: Record<string, string> = {
 	'bookshelf.notebook.noteEmpty': '点击添加笔记…',
 	'bookshelf.notebook.noteSaved': '笔记已保存',
 	'bookshelf.notebook.noteSaveFailed': '笔记保存失败',
+	'bookshelf.notebook.delete': '删除笔记',
+	'bookshelf.notebook.deleteConfirm': '确定删除这条高亮笔记吗？卡片和原文中的高亮标记会一并移除。',
+	'bookshelf.notebook.deleteFailed': '笔记删除失败',
 	'bookshelf.notebook.quoteModal.title': '金句卡片',
 	'bookshelf.notebook.quoteModal.fontSize': '字号',
 	'bookshelf.notebook.quoteModal.margin': '页边距',
@@ -951,7 +954,6 @@ const zh: Record<string, string> = {
 	'modal.detail.aria.edit': '编辑',
 	'modal.detail.aria.xhs': '生成金句卡片',
 	'modal.detail.aria.jump': '跳转至文档',
-	'modal.detail.xhsGenerated': '金句卡片已生成',
 	'modal.detail.noteUpdated': '笔记已更新',
 
 	// ── Note Edit Modal ───────────────────────────────────
@@ -1500,6 +1502,9 @@ const en: Record<string, string> = {
 	'bookshelf.notebook.noteEmpty': 'Click to add a note…',
 	'bookshelf.notebook.noteSaved': 'Note saved',
 	'bookshelf.notebook.noteSaveFailed': 'Failed to save note',
+	'bookshelf.notebook.delete': 'Delete note',
+	'bookshelf.notebook.deleteConfirm': 'Delete this highlight note? The card and its highlight mark in the source are removed too.',
+	'bookshelf.notebook.deleteFailed': 'Failed to delete note',
 	'bookshelf.notebook.quoteModal.title': 'Quote Card',
 	'bookshelf.notebook.quoteModal.fontSize': 'Font size',
 	'bookshelf.notebook.quoteModal.margin': 'Margin',
@@ -1991,7 +1996,6 @@ const en: Record<string, string> = {
 	'modal.detail.aria.edit': 'Edit',
 	'modal.detail.aria.xhs': 'Generate Quote Card',
 	'modal.detail.aria.jump': 'Jump to Document',
-	'modal.detail.xhsGenerated': 'Quote card generated',
 	'modal.detail.noteUpdated': 'Note updated',
 
 	// ── Note Edit Modal ───────────────────────────────────

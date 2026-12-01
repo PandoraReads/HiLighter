@@ -194,6 +194,24 @@ export function showHighlightMenu(
     colors.appendChild(lookupAction);
 
     // Dynamic anchor positioning: coordinates depend on the selection rect.
+    // Mobile: edge-attached vertical bar — the OS selection callout sits
+    // right above the selected text and fully covers a horizontal pill
+    // anchored there, making it unusable. Pinning to the right screen
+    // edge (vertically centered on the selection, clamped on screen)
+    // keeps the two from ever overlapping.
+    const view = doc.defaultView ?? window;
+    const margin = 8;
+    if (Platform.isMobile) {
+        menu.setCssProps({ display: 'flex', left: 'auto', right: `${margin}px`, top: `${y}px` });
+        const viewportHeight = view.innerHeight ?? window.innerHeight;
+        let top = y - Math.round(menu.offsetHeight / 2);
+        if (top < margin) top = margin;
+        if (top + menu.offsetHeight > viewportHeight - margin) {
+            top = Math.max(margin, viewportHeight - margin - menu.offsetHeight);
+        }
+        menu.setCssProps({ top: `${Math.round(top)}px`, transform: 'none' });
+        return;
+    }
     menu.setCssProps({
         display: 'flex',
         left: `${x}px`,
@@ -205,8 +223,6 @@ export function showHighlightMenu(
     // text at the far left/right edge pushes half the pill off-screen
     // (very visible on phones). Clamp against the viewport now that the
     // visible menu has a measurable size.
-    const view = doc.defaultView ?? window;
-    const margin = 8;
     const half = menu.offsetWidth / 2;
     const viewportWidth = view.innerWidth ?? window.innerWidth;
     let clampedX = x;
