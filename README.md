@@ -199,6 +199,12 @@ If HiLighter saves you time, you can treat the developer to a coffee (scan with 
 
 ## Changelog
 
+### v2.9.1 (2026-12-01)
+
+- **Notebook entry delete**: every highlight entry in a notebook reader gains a hover-revealed trash action (left of the save-as-Markdown button, chromeless icon). Deleting asks for confirmation first, then removes both the card and its `<mark>` highlight in the source file.
+- **Unified quote card editor**: the card collection's "generate quote card" button now opens the same full editor as the notebooks — live canvas preview with fonts, layout, aspect ratio, backgrounds, masks and watermarks — replacing the old random-style generator. Style choices are shared between the two entry points.
+- **Mobile highlight menu (fix)**: on phones the selection menu is now a vertical bar pinned to the right screen edge, so the OS text-selection callout (copy/lookup/share) can no longer cover it. Desktop keeps the horizontal pill.
+
 ### v2.9.0 (2026-11-17)
 
 - **Notebooks (new)**: A new bookshelf tab that turns every highlighted book or article into a notebook with a patterned cover — 12 built-in patterns (plaid, floral, watercolor, geometric, dots, stripes, grid, terrazzo, marble, denim, kraft, constellation) or your own images in the plugin's `covers/` folder. Open a notebook to read all highlights and notes in document order; edit notes in place with a clean inline input; rename notebooks (the link to the book stays intact); export a whole notebook or a single entry to your card Markdown folder.
